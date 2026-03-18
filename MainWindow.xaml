@@ -1,0 +1,88 @@
+<Window x:Class="Rainbow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rainbow" Width="150" Height="52"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="True"
+        ShowInTaskbar="False" ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <Border Background="#FF2D2D30" CornerRadius="8"
+            BorderBrush="#FF555555" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.4"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="16"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top drag bar — easy grab area to reposition the tool -->
+            <Border Grid.Row="0" Background="Transparent" Cursor="SizeAll">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Rectangle Width="30" Height="2" RadiusX="1" RadiusY="1"
+                               Fill="#FF666666" Margin="0,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Controls row -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Color swatch button (left) -->
+                <Border x:Name="ColorBtn" Grid.Column="0"
+                        Width="24" Height="24" Margin="6,0,2,0"
+                        CornerRadius="4" Cursor="Hand"
+                        Background="#FF2196F3"
+                        BorderBrush="#FF777777" BorderThickness="1"
+                        MouseEnter="ColorBtn_MouseEnter"
+                        ToolTip="Click to pick a color">
+                </Border>
+
+                <!-- Drag handle (center) — drag to a window to colorize -->
+                <Border x:Name="DragHandle" Grid.Column="1"
+                        Margin="4,2" Cursor="Cross" MinWidth="60"
+                        Background="#FF444444" CornerRadius="4"
+                        ToolTip="Drag to a window to colorize its title bar"
+                        MouseLeftButtonDown="DragHandle_MouseDown"
+                        MouseMove="DragHandle_MouseMove"
+                        MouseLeftButtonUp="DragHandle_MouseUp">
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="⊞" FontSize="14" Foreground="#FFAAAAAA" Margin="0,0,3,0"/>
+                        <TextBlock Text="Drag" FontSize="10" Foreground="#FF888888"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Minimize to tray -->
+                <Border Grid.Column="2" Width="18" Height="18"
+                        Margin="0,0,2,0" CornerRadius="3"
+                        Background="#FF555555" Cursor="Hand"
+                        MouseLeftButtonDown="MinBtn_Click"
+                        ToolTip="Minimize">
+                    <TextBlock Text="—" FontSize="9" Foreground="#FFCCCCCC"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Close (to tray) -->
+                <Border Grid.Column="3" Width="18" Height="18"
+                        Margin="0,0,4,0" CornerRadius="3"
+                        Background="#FFC42B1C" Cursor="Hand"
+                        MouseLeftButtonDown="CloseBtn_Click"
+                        ToolTip="Minimize to tray">
+                    <TextBlock Text="✕" FontSize="10" Foreground="White"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
